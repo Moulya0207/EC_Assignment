@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rahul Sharma | Personal Website</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --teal: #0d9488;
+    --gold: #f59e0b;
+    --cream: #fdf6ec;
+    --light: #f0fafa;
+    --text: #1e293b;
+    --muted: #64748b;
+    --card: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+  }
+
+  /* NAV */
+  nav {
+    background: var(--navy);
+    position: sticky; top: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 2.5rem;
+    height: 64px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  #home {
+    background: var(--navy);
+    min-height: 88vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #home::before {
+    content: '';
+    position: absolute;
+    width: 520px; height: 520px;
+    background: radial-gradient(circle, rgba(13,148,136,0.18) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    border-radius: 50%;
+  }
+  #home::after {
+    content: '';
+    position: absolute;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(245,158,11,0.1) 0%, transparent 70%);
+    bottom: -80px; left: -60px;
+    border-radius: 50%;
+  }
+  .hero-inner {
+    text-align: center;
+    z-index: 1;
+    animation: fadeUp 0.9s ease both;
+  }
+  .hero-avatar {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--gold));
+    margin: 0 auto 1.4rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.8rem;
+    box-shadow: 0 0 0 5px rgba(13,148,136,0.25), 0 0 0 10px rgba(13,148,136,0.08);
+  }
+  .hero-inner h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  .hero-inner h1 span { color: var(--gold); }
+  .hero-subtitle {
+    color: #94a3b8;
+    font-size: 1.05rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 1.6rem;
+  }
+  .hero-tags { display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; }
+  .hero-tag {
+    background: rgba(13,148,136,0.15);
+    border: 1px solid rgba(13,148,136,0.35);
+    color: #5eead4;
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    letter-spacing: 0.5px;
+  }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+  .section-inner { max-width: 860px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.4rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--navy);
+    margin-bottom: 2.5rem;
+    position: relative;
+    display: inline-block;
+  }
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px; left: 0;
+    width: 48px; height: 4px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+
+  /* ABOUT */
+  #about { background: var(--light); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .about-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    border-left: 4px solid var(--teal);
+  }
+  .about-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--navy);
+    margin-bottom: 0.7rem;
+  }
+  .about-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.75; }
+  .info-list { list-style: none; }
+  .info-list li {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.93rem;
+    color: var(--muted);
+    display: flex; gap: 0.5rem;
+  }
+  .info-list li strong { color: var(--text); min-width: 100px; }
+
+  /* EDUCATION */
+  #education { background: var(--cream); }
+  .edu-timeline { position: relative; padding-left: 2rem; }
+  .edu-timeline::before {
+    content: ''; position: absolute;
+    left: 0.4rem; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(to bottom, var(--teal), var(--gold));
+  }
+  .edu-item {
+    position: relative;
+    background: var(--card);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  }
+  .edu-item::before {
+    content: '';
+    position: absolute;
+    left: -2.35rem; top: 1.6rem;
+    width: 14px; height: 14px;
+    background: var(--teal);
+    border-radius: 50%;
+    border: 3px solid var(--cream);
+    box-shadow: 0 0 0 2px var(--teal);
+  }
+  .edu-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+  .edu-meta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .edu-badge {
+    background: #ecfdf5;
+    color: #065f46;
+    border-radius: 6px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+  .edu-year {
+    background: #fef3c7;
+    color: #92400e;
+    border-radius: 6px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--navy); }
+  #skills .section-title { color: #f1f5f9; }
+  #skills .section-label { color: var(--gold); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.2rem;
+  }
+  .skill-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 1.4rem 1.2rem;
+    text-align: center;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .skill-card:hover {
+    transform: translateY(-4px);
+    background: rgba(13,148,136,0.18);
+    border-color: rgba(13,148,136,0.4);
+  }
+  .skill-icon { font-size: 2rem; margin-bottom: 0.6rem; }
+  .skill-card h3 { color: #e2e8f0; font-size: 0.95rem; font-weight: 500; }
+  .skill-card p { color: #64748b; font-size: 0.78rem; margin-top: 0.3rem; }
+
+  /* ACTIVITIES */
+  #activities { background: var(--light); }
+  .act-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .act-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 1.8rem;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    display: flex; gap: 1.2rem; align-items: flex-start;
+  }
+  .act-icon {
+    width: 52px; height: 52px; flex-shrink: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--teal), #0891b2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+  }
+  .act-card h3 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--navy); margin-bottom: 0.35rem; }
+  .act-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.6; }
+
+  /* CONTACT */
+  #contact { background: var(--cream); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.2rem;
+  }
+  .contact-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.06);
+    display: flex; gap: 1rem; align-items: center;
+    transition: box-shadow 0.2s;
+  }
+  .contact-card:hover { box-shadow: 0 6px 28px rgba(13,148,136,0.15); }
+  .contact-icon {
+    width: 46px; height: 46px; flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy), var(--teal));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem;
+    color: #fff;
+  }
+  .contact-card h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 0.2rem; }
+  .contact-card p { font-size: 0.9rem; color: var(--navy); font-weight: 500; }
+
+  /* HOSTING SECTION */
+  #hosting { background: var(--navy); }
+  #hosting .section-title { color: #f1f5f9; }
+  #hosting .section-label { color: var(--gold); }
+  .hosting-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .platform-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 1.6rem;
+  }
+  .platform-card h3 { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 0.5px; }
+  .step-list { list-style: none; counter-reset: step; }
+  .step-list li {
+    counter-increment: step;
+    display: flex; gap: 0.8rem; align-items: flex-start;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    color: #94a3b8;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .step-list li::before {
+    content: counter(step);
+    background: var(--teal);
+    color: #fff;
+    width: 22px; height: 22px; flex-shrink: 0;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+  .free-platforms { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 0.5rem; }
+  .plat-badge {
+    background: rgba(245,158,11,0.15);
+    border: 1px solid rgba(245,158,11,0.3);
+    color: var(--gold);
+    padding: 0.4rem 1rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #060e1a;
+    color: #475569;
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.83rem;
+  }
+  footer span { color: var(--teal); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 640px) {
+    .about-grid, .act-grid, .hosting-grid { grid-template-columns: 1fr; }
+    .hero-inner h1 { font-size: 2.2rem; }
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">RS.</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#activities">Activities</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero-inner">
+    <div class="hero-avatar">👨‍💻</div>
+    <h1>Rahul <span>Sharma</span></h1>
+    <p class="hero-subtitle">BCA Student &nbsp;·&nbsp; Aspiring Developer</p>
+    <div class="hero-tags">
+      <span class="hero-tag">HTML</span>
+      <span class="hero-tag">Python</span>
+      <span class="hero-tag">MS Office</span>
+      <span class="hero-tag">NSS Volunteer</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">Who I Am</div>
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>Introduction</h3>
+        <p>Hi! I'm Rahul Sharma, a passionate BCA student with a keen interest in web development and programming. I enjoy building digital solutions and actively participating in community service and sports activities.</p>
+      </div>
+      <div class="about-card">
+        <h3>Personal Details</h3>
+        <ul class="info-list">
+          <li><strong>Name:</strong> Rahul Sharma</li>
+          <li><strong>Course:</strong> Bachelor of Computer Applications (BCA)</li>
+          <li><strong>City:</strong> India</li>
+          <li><strong>Interest:</strong> Web Dev, Programming</li>
+          <li><strong>Languages:</strong> English, Hindi</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-label">Academic Background</div>
+    <h2 class="section-title">Educational Details</h2>
+    <div class="edu-timeline">
+      <div class="edu-item">
+        <h3>Bachelor of Computer Applications (BCA)</h3>
+        <div class="edu-meta">
+          <span class="edu-badge">Currently Pursuing</span>
+          <span class="edu-year">2022 – 2025</span>
+        </div>
+      </div>
+      <div class="edu-item">
+        <h3>Higher Secondary Certificate (12th) — Science / Commerce</h3>
+        <div class="edu-meta">
+          <span class="edu-badge">Completed</span>
+          <span class="edu-year">2022</span>
+        </div>
+      </div>
+      <div class="edu-item">
+        <h3>Secondary School Certificate (10th)</h3>
+        <div class="edu-meta">
+          <span class="edu-badge">Completed</span>
+          <span class="edu-year">2020</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">What I Know</div>
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🌐</div>
+        <h3>HTML</h3>
+        <p>Web page structure & markup</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🐍</div>
+        <h3>Python</h3>
+        <p>Scripting & programming</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📊</div>
+        <h3>MS Excel</h3>
+        <p>Spreadsheets & data</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📝</div>
+        <h3>MS Word</h3>
+        <p>Documents & reports</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📽️</div>
+        <h3>MS PowerPoint</h3>
+        <p>Presentations & slides</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🖥️</div>
+        <h3>Basic CSS</h3>
+        <p>Styling & layout</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section id="activities">
+  <div class="section-inner">
+    <div class="section-label">Beyond Academics</div>
+    <h2 class="section-title">Social Activities</h2>
+    <div class="act-grid">
+      <div class="act-card">
+        <div class="act-icon">🤝</div>
+        <div>
+          <h3>NSS Volunteer</h3>
+          <p>Actively participating in National Service Scheme activities, community outreach, and social development programs.</p>
+        </div>
+      </div>
+      <div class="act-card">
+        <div class="act-icon">⚽</div>
+        <div>
+          <h3>Sports Club Member</h3>
+          <p>Active member of the college Sports Club, participating in inter-college tournaments and promoting teamwork.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title">Contact Information</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon">📧</div>
+        <div><h4>Email</h4><p>rahul.sharma@email.com</p></div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📱</div>
+        <div><h4>Phone</h4><p>+91 98765 43210</p></div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">💼</div>
+        <div><h4>LinkedIn</h4><p>linkedin.com/in/rahulsharma</p></div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">🐙</div>
+        <div><h4>GitHub</h4><p>github.com/rahulsharma</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOSTING -->
+<section id="hosting">
+  <div class="section-inner">
+    <div class="section-label">Cloud Deployment</div>
+    <h2 class="section-title">Free Hosting Platforms</h2>
+    <div class="free-platforms" style="margin-bottom:2rem;">
+      <span class="plat-badge">🐙 GitHub Pages</span>
+      <span class="plat-badge">⚡ Netlify</span>
+      <span class="plat-badge">▲ Vercel</span>
+    </div>
+    <div class="hosting-grid">
+      <div class="platform-card">
+        <h3>🐙 Steps to Host on GitHub Pages</h3>
+        <ol class="step-list">
+          <li>Create a GitHub account at github.com</li>
+          <li>Create a new repository (e.g., my-portfolio)</li>
+          <li>Upload HTML, CSS, and image files to the repo</li>
+          <li>Go to Repository → Settings → Pages</li>
+          <li>Select branch (main) and enable GitHub Pages</li>
+          <li>Access website at username.github.io/repo-name</li>
+        </ol>
+      </div>
+      <div class="platform-card">
+        <h3>⚡ Steps to Host on Netlify</h3>
+        <ol class="step-list">
+          <li>Sign up at netlify.com (free plan)</li>
+          <li>Drag and drop your project folder</li>
+          <li>Netlify auto-deploys your site instantly</li>
+          <li>Get a free .netlify.app subdomain URL</li>
+          <li>Connect GitHub for auto-deploy on push</li>
+          <li>Optionally add a custom domain name</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Rahul Sharma</span> · BCA Student · Built with HTML, CSS & hosted on GitHub Pages</p>
+</footer>
+
+</body>
+</html>
